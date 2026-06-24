@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Заявки пациентов | Клиника</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="page admin-layout">
+      <header class="topbar">
+        <div>
+          <div class="brand">
+            <span class="brand-mark">+</span>
+            <span>Панель оператора</span>
+          </div>
+          <p class="hint" id="operatorEmail"></p>
+        </div>
+        <button class="button secondary" id="logoutButton" type="button">Выйти</button>
+      </header>
+
+      <section class="card panel">
+        <h1>Заявки пациентов</h1>
+        <p>Ищите заявки по ФИО, телефону или описанию проблемы. Нажмите на заголовок колонки для сортировки.</p>
+      </section>
+
+      <section class="card toolbar">
+        <div class="form-group" style="margin-bottom: 0">
+          <label for="searchInput">Поиск</label>
+          <input id="searchInput" type="search" placeholder="Введите ФИО, телефон или текст проблемы" />
+        </div>
+        <div class="form-group" style="margin-bottom: 0">
+          <label for="limitSelect">На странице</label>
+          <select id="limitSelect">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="20">20</option>
+            <option value="50">50</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="card table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="createdAt">Дата отправки</th>
+                <th class="sortable" data-sort="fullName">ФИО</th>
+                <th class="sortable" data-sort="phone">Телефон</th>
+                <th class="sortable" data-sort="problem">Проблема</th>
+              </tr>
+            </thead>
+            <tbody id="requestsBody"></tbody>
+          </table>
+          <div class="empty" id="emptyState" hidden>Заявки не найдены.</div>
+        </div>
+
+        <div class="pagination">
+          <span id="paginationInfo">Страница 1 из 1</span>
+          <div class="pagination-actions">
+            <button class="button secondary" id="prevPage" type="button">Назад</button>
+            <button class="button secondary" id="nextPage" type="button">Вперед</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/admin.js"></script>
+  </body>
+</html>
